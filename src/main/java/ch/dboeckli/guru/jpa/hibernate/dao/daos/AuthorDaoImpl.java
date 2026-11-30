@@ -17,6 +17,8 @@ import java.util.Objects;
 @RequiredArgsConstructor
 public class AuthorDaoImpl implements AuthorDao {
 
+    private static final String LAST_NAME = "last_name";
+
     private final EntityManagerFactory emf;
 
     @Override
@@ -33,7 +35,7 @@ public class AuthorDaoImpl implements AuthorDao {
                     "SELECT author FROM Author author WHERE author.firstName = :first_name and author.lastName = :last_name",
                     Author.class);
             query.setParameter("first_name", firstName);
-            query.setParameter("last_name", lastName);
+            query.setParameter(LAST_NAME, lastName);
             return query.getSingleResult();
         }
     }
@@ -43,7 +45,7 @@ public class AuthorDaoImpl implements AuthorDao {
         try (EntityManager em = getEntityManager()) {
             TypedQuery<Author> typedQuery = em.createNamedQuery(Author.FIND_BY_NAME_QUERY, Author.class);
             typedQuery.setParameter("first_name", firstName);
-            typedQuery.setParameter("last_name", lastName);
+            typedQuery.setParameter(LAST_NAME, lastName);
             return typedQuery.getSingleResult();
         }
     }
@@ -53,7 +55,7 @@ public class AuthorDaoImpl implements AuthorDao {
         try (EntityManager em = getEntityManager()) {
             TypedQuery<Author> query = em
                 .createQuery("SELECT author FROM Author author WHERE author.lastName LIKE :last_name", Author.class);
-            query.setParameter("last_name", lastName + "%");
+            query.setParameter(LAST_NAME, lastName + "%");
             return query.getResultList();
         }
     }
@@ -101,11 +103,11 @@ public class AuthorDaoImpl implements AuthorDao {
     public Author updateAuthor(Author author) {
         try (EntityManager em = getEntityManager()) {
             em.joinTransaction();
-            em.merge(author);
+            Author mergedAuthor = em.merge(author);
             em.flush();
             em.clear();
             em.getTransaction().commit();
-            return em.find(Author.class, author.getId());
+            return mergedAuthor;
         }
     }
 
