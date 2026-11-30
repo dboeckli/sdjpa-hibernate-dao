@@ -158,4 +158,11 @@ class BookDaoImplTest {
         AssertionsForInterfaceTypes.assertThat(books).hasSize(10);
     }
 
+    @Test
+    void testFindAllBookSortedAscending() {
+        List<Book> books = bookDao.findAllBooksSortByTitle(PageRequest.of(0, 10, Sort.by(Sort.Order.asc("title"))));
+        AssertionsForInterfaceTypes.assertThat(books).isNotNull();
+        AssertionsForInterfaceTypes.assertThat(books).hasSize(10);
+    }
+
 }

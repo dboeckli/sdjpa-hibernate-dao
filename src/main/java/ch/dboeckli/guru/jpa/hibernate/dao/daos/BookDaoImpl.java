@@ -8,6 +8,7 @@ import jakarta.persistence.TypedQuery;
 import jakarta.persistence.criteria.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -62,8 +63,9 @@ public class BookDaoImpl implements BookDao {
     @Override
     public List<Book> findAllBooksSortByTitle(Pageable pageable) {
         try (EntityManager em = getEntityManager()) {
-            String sql = "SELECT b FROM Book b ORDER BY b.title "
-                    + Objects.requireNonNull(pageable.getSort().getOrderFor(TITLE)).getDirection().name();
+            Sort.Direction direction = Objects.requireNonNull(pageable.getSort().getOrderFor(TITLE)).getDirection();
+            String sql = direction.isAscending() ? "SELECT b FROM Book b ORDER BY b.title ASC"
+                    : "SELECT b FROM Book b ORDER BY b.title DESC";
 
             TypedQuery<Book> query = em.createQuery(sql, Book.class);
             query.setFirstResult(Math.toIntExact(pageable.getOffset()));

@@ -3,9 +3,7 @@ package ch.dboeckli.guru.jpa.hibernate.dao.domain;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class BookTest {
 
@@ -51,10 +49,12 @@ class BookTest {
     void testBookEqualityEdgeCases() {
         Book book = new Book("Book 1", "ISBN1", "Publisher 1");
         book.setId(1L);
+        Book sameBook = book;
+        Book nullBook = null;
 
-        assertTrue(book.equals(book));
-        assertFalse(book.equals(null));
-        assertFalse(book.equals("not a book"));
+        assertEquals(book, sameBook);
+        assertNotEquals(book, nullBook);
+        assertNotEquals(book, "not a book");
     }
 
     @Test
