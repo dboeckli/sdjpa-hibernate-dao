@@ -42,4 +42,21 @@ class AuthorTest {
         assertNotEquals(author1, author2);
     }
 
+    @Test
+    void testAuthorEqualityEdgeCases() {
+        Author author = new Author();
+        author.setId(1L);
+
+        assertTrue(author.equals(author));
+        assertFalse(author.equals(null));
+        assertFalse(author.equals("not an author"));
+    }
+
+    @Test
+    void testAuthorHashCodeWithNullId() {
+        Author author = new Author();
+
+        assertEquals(0, author.hashCode());
+    }
+
 }

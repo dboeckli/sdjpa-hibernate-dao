@@ -17,6 +17,8 @@ import java.util.Objects;
 @RequiredArgsConstructor
 public class BookDaoImpl implements BookDao {
 
+    private static final String TITLE = "title";
+
     private final EntityManagerFactory emf;
 
     @Override
@@ -61,7 +63,7 @@ public class BookDaoImpl implements BookDao {
     public List<Book> findAllBooksSortByTitle(Pageable pageable) {
         try (EntityManager em = getEntityManager()) {
             String sql = "SELECT b FROM Book b ORDER BY b.title "
-                    + Objects.requireNonNull(pageable.getSort().getOrderFor("title")).getDirection().name();
+                    + Objects.requireNonNull(pageable.getSort().getOrderFor(TITLE)).getDirection().name();
 
             TypedQuery<Book> query = em.createQuery(sql, Book.class);
             query.setFirstResult(Math.toIntExact(pageable.getOffset()));
@@ -81,7 +83,7 @@ public class BookDaoImpl implements BookDao {
     public Book findBookByTitle(String title) {
         try (EntityManager em = getEntityManager()) {
             TypedQuery<Book> query = em.createQuery("SELECT book FROM Book book WHERE book.title = :title", Book.class);
-            query.setParameter("title", title);
+            query.setParameter(TITLE, title);
 
             return query.getSingleResult();
         }
@@ -91,7 +93,7 @@ public class BookDaoImpl implements BookDao {
     public Book findBookByTitleWithNamedQuery(String title) {
         try (EntityManager em = getEntityManager()) {
             TypedQuery<Book> typedQuery = em.createNamedQuery(Book.FIND_BY_TITLE_QUERY, Book.class);
-            typedQuery.setParameter("title", title);
+            typedQuery.setParameter(TITLE, title);
             return typedQuery.getSingleResult();
         }
     }
@@ -100,7 +102,7 @@ public class BookDaoImpl implements BookDao {
     public Book findBookByTitleNative(String title) {
         try (EntityManager em = getEntityManager()) {
             Query nativeQuery = em.createNativeQuery("SELECT * FROM book WHERE title = :title", Book.class);
-            nativeQuery.setParameter("title", title);
+            nativeQuery.setParameter(TITLE, title);
             return (Book) nativeQuery.getSingleResult();
         }
     }
@@ -120,11 +122,11 @@ public class BookDaoImpl implements BookDao {
     public Book updateBook(Book book) {
         try (EntityManager em = getEntityManager()) {
             em.joinTransaction();
-            em.merge(book);
+            Book mergedBook = em.merge(book);
             em.flush();
             em.clear();
             em.getTransaction().commit();
-            return em.find(Book.class, book.getId());
+            return mergedBook;
         }
     }
 
@@ -149,7 +151,7 @@ public class BookDaoImpl implements BookDao {
 
             ParameterExpression<String> titleParam = criteriaBuilder.parameter(String.class);
 
-            Predicate titlePredicate = criteriaBuilder.equal(fromBook.get("title"), titleParam);
+            Predicate titlePredicate = criteriaBuilder.equal(fromBook.get(TITLE), titleParam);
 
             criteriaQuery.select(fromBook).where(titlePredicate);
 
