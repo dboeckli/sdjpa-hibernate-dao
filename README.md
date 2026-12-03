@@ -1,5 +1,13 @@
 # Spring Data JPA - Hibernate DAO
 
+[![Maven Build](https://github.com/dboeckli/sdjpa-hibernate-dao/actions/workflows/maven-build.yml/badge.svg)](https://github.com/dboeckli/sdjpa-hibernate-dao/actions/workflows/maven-build.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-hibernate-dao&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-hibernate-dao)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-hibernate-dao&metric=coverage)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-hibernate-dao)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-hibernate-dao&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-hibernate-dao)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-hibernate-dao&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-hibernate-dao)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-hibernate-dao&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-hibernate-dao)
+
 Spring Boot 4 / Spring Data JPA demo project on Java 25, demonstrating Hibernate DAO
 implementations (`EntityManagerFactory`, JPQL, named queries, native SQL, Criteria API) and Spring
 Data JPA repositories against H2 (MySQL-compat mode) and MySQL, with schema management via Flyway
@@ -231,7 +239,7 @@ repo, starts the agent, and connects the IntelliJ MCP server. The app runs on po
 Allow the kit source (GitHub without cloning):
 
 ```powershell
-sbx settings set kit.allowedSources --% "[\"docker.io/\",\"codeberg.org/dboeckli/\"]"
+sbx settings set kit.allowedSources --% "[\"docker.io/\",\"github.com/dboeckli/\",\"codeberg.org/dboeckli/\"]"
 ```
 
 Start a new sandbox:
@@ -261,3 +269,8 @@ Then run one of the IntelliJ run configurations (`.run/Spring6Application h2.run
 The sandbox mounts the repo via filesystem passthrough, which blocks symlinks — Spotless's `npm install`
 (prettier) would fail with `EPERM` unless npm skips bin links. The kit sets `npm_config_bin_links=false`
 globally, so no manual export is needed.
+
+## Credits
+
+Many thanks to **John Thompson** ([@springframeworkguru](https://github.com/springframeworkguru), [springframework.guru](https://springframework.guru))
+for his excellent Spring Framework / Spring Data courses on Udemy.
